@@ -1,3 +1,39 @@
+# Thesis RAG: Question-Answering System for my Thesis: Tense Information Logic
+
+A Retrieval-Augmented Generation (RAG) system for asking questions about my master's thesis *"Tense Information Logic"* (University of Amsterdam, 2025). The thesis is available online at: https://eprints.illc.uva.nl/id/eprint/2393/1/MoL-2025-22.text.pdf.
+
+## TO DO:
+1. The thesis contains many mathematical proofs written in formal symbols, which are difficult to parse from a PDF. Using the LaTeX source instead would improve accuracy.
+2. It would be useful to show which part of the thesis was used as context for each answer.
+
+## How it works
+
+1. **Ingest** — The thesis PDF is split into chunks of ~500 characters. Each chunk is converted into a vector embedding using OpenAI's `text-embedding-3-small` model and stored in a local ChromaDB vector database.
+2. **Query** — When you ask a question, the system retrieves the most relevant chunks via cosine similarity and passes them as context to `gpt-4o-mini`, which generates an answer based on the thesis.
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+export OPENAI_API_KEY="your-key-here"
+```
+
+Place the thesis PDF at `data/thesis.pdf`.
+
+## Usage
+
+```bash
+# Step 1: Load the thesis into the vector database
+python ingest.py
+
+# Step 2: Ask questions
+python query.py
+```
+
+## Example
+Question: Is Tense Information Logic decidable?
+Answer: Yes. The thesis proves decidability of Tense Information Logic via a filtration argument, showing that every satisfiable formula can be satisfied in a finite model.
+
 # Thesis RAG: Vraag-antwoordsysteem over mijn scriptie: Tense Information Logic
 
 Een Retrieval-Augmented Generation (RAG) systeem waarmee je vragen kan stellen over mijn masterscriptie *"Tense Information Logic"* (Universiteit van Amsterdam, 2025). De sciptie is hier online te vinden: https://eprints.illc.uva.nl/id/eprint/2393/1/MoL-2025-22.text.pdf.
